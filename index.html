@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yosmer C. | Portfolio Profesional</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .text-gradient { background: linear-gradient(to right, #60a5fa, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bento-card { transition: all 0.3s ease; border: 1px solid rgba(59, 130, 246, 0.1); }
+        .bento-card:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.5); box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.3); }
+        [v-cloak] { display: none; }
+        
+        /* Animación de pulso para el borde de la imagen */
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(37, 99, 235, 0.5); }
+            50% { border-color: rgba(96, 165, 250, 1); }
+        }
+        .profile-image-container { animation: pulse-border 2s infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 antialiased">
+
+<div id="app" v-cloak>
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-2xl px-6 py-3">
+            <div class="text-xl font-bold tracking-tighter text-blue-500">YC<span class="text-slate-100">.DEV</span></div>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a v-for="(link, i) in t.nav" :key="i" :href="link.url" class="hover:text-blue-400 transition-colors">{{ link.text }}</a>
+            </div>
+
+            <button @click="toggleLang" class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-4 py-2 rounded-full font-bold transition-all uppercase tracking-widest">
+                {{ lang === 'es' ? 'EN' : 'ES' }}
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-28 px-6">
+        <div class="max-w-4xl text-center flex flex-col items-center">
+            
+            <div class="mb-10 relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative profile-image-container w-44 h-44 rounded-full border-4 border-blue-500/50 p-1 bg-slate-900 shadow-xl shadow-blue-500/10">
+                    <img :src="profileImage || 'https://via.placeholder.com/150'" 
+                         alt="Yosmer C. Profile" 
+                         class="w-full h-full rounded-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <span class="inline-block animate__animated animate__fadeInDown px-4 py-1 rounded-full border border-blue-500/30 text-blue-400 text-sm font-medium mb-6">
+                {{ t.hero.badge }}
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 animate__animated animate__fadeIn">
+                {{ t.hero.title }} <span class="text-gradient">Yosmer C.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                {{ t.hero.subtitle }}
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20">
+                    {{ t.hero.cta1 }}
+                </a>
+                <a href="https://github.com/yosmer1106" target="_blank" class="glass hover:bg-slate-900 px-8 py-4 rounded-xl font-bold transition-all">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative glass p-8 rounded-2xl text-center">
+                    <i data-lucide="trophy" class="w-16 h-16 mx-auto mb-4 text-blue-500"></i>
+                    <h3 class="text-2xl font-bold mb-2">{{ t.about.sportTitle }}</h3>
+                    <p class="text-slate-400 text-sm italic">{{ t.about.sportDesc }}</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl font-extrabold mb-6">{{ t.about.title }}</h2>
+                <p class="text-slate-400 mb-6 leading-relaxed">
+                    {{ t.about.p1 }}
+                </p>
+                <p class="text-slate-400 leading-relaxed">
+                    {{ t.about.p2 }}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-extrabold mb-12 text-center">{{ t.skills.title }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[12rem]">
+                <div class="md:col-span-2 md:row-span-2 glass bento-card p-8 rounded-3xl flex flex-col justify-between">
+                    <i data-lucide="github" class="w-10 h-10 text-blue-400"></i>
+                    <div>
+                        <h3 class="text-xl font-bold">GitHub & Version Control</h3>
+                        <p class="text-slate-400 text-sm mt-2">{{ t.skills.github }}</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2 glass bento-card p-8 rounded-3xl flex items-center gap-6">
+                    <i data-lucide="table" class="w-10 h-10 text-green-500"></i>
+                    <div>
+                        <h3 class="text-xl font-bold">Excel Avanzado</h3>
+                        <p class="text-slate-400 text-sm">{{ t.skills.excel }}</p>
+                    </div>
+                </div>
+                <div class="glass bento-card p-8 rounded-3xl flex flex-col justify-center items-center text-center">
+                    <i data-lucide="palette" class="w-8 h-8 text-purple-400 mb-2"></i>
+                    <h3 class="font-bold">Canva Design</h3>
+                </div>
+                <div class="glass bento-card p-8 rounded-3xl flex flex-col justify-center items-center text-center">
+                    <i data-lucide="layout" class="w-8 h-8 text-blue-500 mb-2"></i>
+                    <h3 class="font-bold">PowerPoint Pro</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-3xl font-extrabold mb-4">{{ t.projects.title }}</h2>
+            <p class="text-slate-400 mb-12">{{ t.projects.subtitle }}</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                <div v-for="i in 2" :key="i" class="glass rounded-2xl overflow-hidden group">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center group-hover:bg-slate-700 transition-colors">
+                        <i data-lucide="code-2" class="w-12 h-12 text-blue-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">{{ t.projects.placeholderTitle }}</h3>
+                        <p class="text-slate-400 text-sm mb-4">{{ t.projects.placeholderDesc }}</p>
+                        <a href="https://github.com/yosmer1106" class="text-blue-400 font-bold hover:underline">View Source &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-3xl mx-auto glass rounded-3xl p-8 md:p-12">
+            <h2 class="text-3xl font-extrabold mb-8 text-center">{{ t.contact.title }}</h2>
+            <form @submit.prevent="handleSubmit" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">{{ t.contact.name }}</label>
+                        <input type="text" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">{{ t.contact.message }}</label>
+                    <textarea rows="4" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-all">
+                    {{ t.contact.send }}
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-slate-900 text-center text-slate-500 text-sm">
+        <p>© 2024 Yosmer C. | Engineering Student & Leader</p>
+    </footer>
+</div>
+
+<script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+        setup() {
+            const lang = ref('es');
+            const profileImage = ref(''); // NUEVO: Estado reactivo para la imagen
+            
+            const translations = {
+                es: {
+                    nav: [
+                        { text: 'Inicio', url: '#home' },
+                        { text: 'Sobre Mí', url: '#about' },
+                        { text: 'Habilidades', url: '#skills' },
+                        { text: 'Proyectos', url: '#projects' },
+                        { text: 'Contacto', url: '#contact' }
+                    ],
+                    hero: {
+                        badge: 'Futuro Ingeniero en Informática',
+                        title: 'Soy',
+                        subtitle: 'Liderazgo en el campo de fútbol, precisión en el desarrollo de software. Combinando disciplina deportiva con ingeniería de vanguardia.',
+                        cta1: 'Ver Proyectos'
+                    },
+                    about: {
+                        title: 'De Capitán a Ingeniero',
+                        sportTitle: 'Ex-Capitán Sub-12',
+                        sportDesc: 'Forjado bajo disciplina, liderazgo y trabajo en equipo.',
+                        p1: 'Mi camino no comenzó frente a una pantalla, sino en el césped. Como ex-capitán de fútbol, aprendí que el éxito depende de la estrategia y la cohesión del equipo.',
+                        p2: 'Hoy, aplico esa misma mentalidad a la Ingeniería en Informática, buscando soluciones robustas y liderando proyectos tecnológicos con la misma pasión que en la cancha.'
+                    },
+                    skills: {
+                        title: 'Stack & Habilidades',
+                        github: 'Gestión de repositorios y flujos de trabajo colaborativos.',
+                        excel: 'Análisis de datos avanzado y automatización de reportes.'
+                    },
+                    projects: {
+                        title: 'Experience & Projects',
+                        subtitle: 'Exploring engineering through code.',
+                        placeholderTitle: 'Engineering Project',
+                        placeholderDesc: 'Development of logic and data structures applied to real-world solutions.'
+                    },
+                    contact: {
+                        title: '¿Trabajamos juntos?',
+                        name: 'Nombre',
+                        message: 'Mensaje',
+                        send: 'Enviar Mensaje'
+                    }
+                },
+                en: {
+                    nav: [
+                        { text: 'Home', url: '#home' },
+                        { text: 'About', url: '#about' },
+                        { text: 'Skills', url: '#skills' },
+                        { text: 'Projects', url: '#projects' },
+                        { text: 'Contact', url: '#contact' }
+                    ],
+                    hero: {
+                        badge: 'Future Computer Engineer',
+                        title: "I'm",
+                        subtitle: 'Leadership on the field, precision in software development. Combining sports discipline with cutting-edge engineering.',
+                        cta1: 'View Projects'
+                    },
+                    about: {
+                        title: 'From Captain to Engineer',
+                        sportTitle: 'Ex-Captain U-12',
+                        sportDesc: 'Forged under discipline, leadership, and teamwork.',
+                        p1: 'My journey didn’t start in front of a screen, but on the grass. As a former soccer captain, I learned that success depends on strategy and team cohesion.',
+                        p2: 'Today, I apply that same mindset to Computer Engineering, seeking robust solutions and leading tech projects with the same passion I had on the field.'
+                    },
+                    skills: {
+                        title: 'Stack & Skills',
+                        github: 'Repository management and collaborative workflows.',
+                        excel: 'Advanced data analysis and report automation.'
+                    },
+                    projects: {
+                        title: 'Experience & Projects',
+                        subtitle: 'Exploring engineering through code.',
+                        placeholderTitle: 'Engineering Project',
+                        placeholderDesc: 'Development of logic and data structures applied to real-world solutions.'
+                    },
+                    contact: {
+                        title: "Let's work together",
+                        name: 'Name',
+                        message: 'Message',
+                        send: 'Send Message'
+                    }
+                }
+            };
+
+            const t = computed(() => translations[lang.ref === undefined ? lang.value : lang]);
+
+            const toggleLang = () => {
+                lang.value = lang.value === 'es' ? 'en' : 'es';
+            };
+
+            const handleSubmit = () => {
+                alert(lang.value === 'es' ? '¡Mensaje enviado con éxito!' : 'Message sent successfully!');
+            };
+
+            // NUEVO: Función profesional para obtener tu foto de GitHub
+            onMounted(() => {
+                lucide.createIcons();
+                fetch('https://api.github.com/users/yosmer1106')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('No se pudo cargar la imagen de GitHub');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data && data.avatar_url) {
+                            profileImage.value = data.avatar_url;
+                        } else {
+                            throw new Error('No se encontró el URL del avatar');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al obtener la imagen de perfil:', error);
+                        // Opcional: Establecer una imagen de respaldo local si falla la API
+                        // profileImage.value = '/images/backup-profile.jpg';
+                    });
+            });
+
+            return { lang, t, toggleLang, handleSubmit, profileImage };
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>
